@@ -1,28 +1,28 @@
 public class UserController
 {
-  public User CreateUser(UserInput input)
-  {
-    if (input.Name == string.Empty || input.Name.Length > 10)
+    public User CreateUser(UserInput input)
     {
-      throw new Exception("Invalid Name");
+        if (input.Name == string.Empty || input.Name.Length > 10)
+        {
+            throw new Exception("Invalid Name");
+        }
+
+        DateOnly? birthday = null;
+        if (!string.IsNullOrEmpty(input.Birthday))
+        {
+            birthday = DateOnly.Parse(input.Birthday);
+        }
+
+        return new User()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = input.Name,
+            Birthday = birthday,
+        };
     }
 
-    DateOnly? birthday = null;
-    if (!string.IsNullOrEmpty(input.Birthday))
+    public User? GetUser(string id, List<User> users)
     {
-      birthday = DateOnly.Parse(input.Birthday);
+        return users.FirstOrDefault(user => user.Id == id);
     }
-
-    return new User()
-    {
-      Id = Guid.NewGuid().ToString(),
-      Name = input.Name,
-      Birthday = birthday,
-    };
-  }
-
-  public User? GetUser(string id, List<User> users)
-  {
-    return users.FirstOrDefault(user => user.Id == id);
-  }
 }

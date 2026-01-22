@@ -1,13 +1,13 @@
 public static class CreateUserCases
 {
-  public sealed record TestData
-  {
-    public string Title;
+    public sealed record TestData
+    {
+        public string Title;
 
-    public required UserInput UserInput;
-  }
+        public required UserInput UserInput;
+    }
 
-  public static TheoryData<TestData> NameLengthValidCases = new()
+    public static TheoryData<TestData> NameLengthValidCases = new()
   {
     new TestData() {
       Title = "名前が1文字",
@@ -25,7 +25,7 @@ public static class CreateUserCases
     }
 };
 
-  public static TheoryData<TestData> NameLengthInvalidCases = new()
+    public static TheoryData<TestData> NameLengthInvalidCases = new()
   {
     new TestData() {
       Title = "名前が0文字",
@@ -43,7 +43,7 @@ public static class CreateUserCases
     }
   };
 
-  public static TheoryData<TestData> BirthdayInvalidCases = new()
+    public static TheoryData<TestData> BirthdayInvalidCases = new()
   {
     new TestData() {
       Title = "誕生日の月が不正",

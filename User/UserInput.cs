@@ -1,6 +1,5 @@
 public class UserInput
 {
-  public required string Name;
-
-  public string? Birthday;
+    public required string Name;
+    public string? Birthday;
 }

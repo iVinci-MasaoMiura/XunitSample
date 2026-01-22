@@ -8,16 +8,16 @@ public class UserController
         }
 
         DateOnly? birthday = null;
-        if (!string.IsNullOrEmpty(input.Birthday))
+        if (!string.IsNullOrEmpty(input.DateOfBirth))
         {
-            birthday = DateOnly.Parse(input.Birthday);
+            birthday = DateOnly.Parse(input.DateOfBirth);
         }
 
         return new User()
         {
             Id = Guid.NewGuid().ToString(),
             Name = input.Name,
-            Birthday = birthday,
+            DateOfBirth = birthday,
         };
     }
 

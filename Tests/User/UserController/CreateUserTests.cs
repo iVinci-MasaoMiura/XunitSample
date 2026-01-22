@@ -8,9 +8,9 @@ public class CreateUserTests
         var userInput = new UserInput()
         {
             Name = "テスト太郎",
-            Birthday = "2000-01-01",
+            DateOfBirth = "2000-01-01",
         };
-        var expectedBirthday = DateOnly.Parse(userInput.Birthday);
+        var expectedBirthday = DateOnly.Parse(userInput.DateOfBirth);
         #endregion
 
         #region Act
@@ -21,7 +21,7 @@ public class CreateUserTests
         Assert.IsType<User>(result);
         Assert.NotEmpty(result.Id);
         Assert.Equal(userInput.Name, result.Name);
-        Assert.Equivalent(expectedBirthday, result.Birthday);
+        Assert.Equivalent(expectedBirthday, result.DateOfBirth);
         #endregion
     }
 
@@ -31,7 +31,7 @@ public class CreateUserTests
     {
         #region Arrange
         var userController = new UserController();
-        var expectedBirthday = DateOnly.Parse(testData.UserInput.Birthday!);
+        var expectedBirthday = DateOnly.Parse(testData.UserInput.DateOfBirth!);
         #endregion
 
         #region Act
@@ -42,7 +42,7 @@ public class CreateUserTests
         Assert.IsType<User>(result);
         Assert.NotEmpty(result.Id);
         Assert.Equal(testData.UserInput.Name, result.Name);
-        Assert.Equivalent(expectedBirthday, result.Birthday);
+        Assert.Equivalent(expectedBirthday, result.DateOfBirth);
         #endregion
     }
 
@@ -71,7 +71,7 @@ public class CreateUserTests
         var userInput = new UserInput()
         {
             Name = "テスト太郎",
-            Birthday = null,
+            DateOfBirth = null,
         };
         #endregion
 
@@ -83,7 +83,7 @@ public class CreateUserTests
         Assert.IsType<User>(result);
         Assert.NotEmpty(result.Id);
         Assert.Equal(userInput.Name, result.Name);
-        Assert.Null(result.Birthday);
+        Assert.Null(result.DateOfBirth);
         #endregion
     }
 
@@ -95,7 +95,7 @@ public class CreateUserTests
         var userInput = new UserInput()
         {
             Name = "テスト太郎",
-            Birthday = string.Empty,
+            DateOfBirth = string.Empty,
         };
         #endregion
 
@@ -107,7 +107,7 @@ public class CreateUserTests
         Assert.IsType<User>(result);
         Assert.NotEmpty(result.Id);
         Assert.Equal(userInput.Name, result.Name);
-        Assert.Null(result.Birthday);
+        Assert.Null(result.DateOfBirth);
         #endregion
     }
 
@@ -125,7 +125,7 @@ public class CreateUserTests
 
         #region Assert
         Assert.Equal(
-          $"String '{testData.UserInput.Birthday}' was not recognized as a valid DateOnly.",
+          $"String '{testData.UserInput.DateOfBirth}' was not recognized as a valid DateOnly.",
           exception.Message
         );
         #endregion

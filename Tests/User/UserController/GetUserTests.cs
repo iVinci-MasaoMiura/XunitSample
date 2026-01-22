@@ -5,9 +5,11 @@ public class GetUserTests
   {
     #region Arrange
     var userController = new UserController();
-    var users = new List<User>();
-    users.Add(new() { Id = "1", Name = "テスト太郎1" });
-    users.Add(new() { Id = "2", Name = "テスト太郎2" });
+    var users = new List<User>()
+    {
+      new() { Id = "1", Name = "テスト太郎1" },
+      new() { Id = "2", Name = "テスト太郎2" },
+    };
     #endregion
 
     #region Act

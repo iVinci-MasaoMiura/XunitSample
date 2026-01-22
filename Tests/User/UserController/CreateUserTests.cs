@@ -1,6 +1,6 @@
 public class CreateUserTests
 {
-  [Fact(DisplayName = "ユーザー作成成功")]
+  [Fact(DisplayName = "ユーザー情報全入力")]
   public void CreateUser_Success()
   {
     #region Arrange
@@ -8,64 +8,47 @@ public class CreateUserTests
     var userInput = new UserInput()
     {
       Name = "テスト太郎",
-      Age = 18,
+      Birthday = "2000-01-01",
     };
+    var expectedBirthday = DateOnly.Parse(userInput.Birthday);
     #endregion
 
     #region Act
-    var user = userController.CreateUser(userInput);
+    var result = userController.CreateUser(userInput);
     #endregion
 
     #region Assert
-    Assert.NotEmpty(user.Id);
-    Assert.Equal(userInput.Name, user.Name);
-    Assert.Equal(userInput.Age, user.Age);
+    Assert.IsType<User>(result);
+    Assert.NotEmpty(result.Id);
+    Assert.Equal(userInput.Name, result.Name);
+    Assert.Equivalent(expectedBirthday, result.Birthday);
     #endregion
   }
 
-  [Fact(DisplayName = "名前長エラー")]
-  public void CreateUser_Error_Name()
+  [Theory(DisplayName = "ユーザー名長境界値")]
+  [MemberData(nameof(CreateUserCases.NameLengthValidCases), MemberType = typeof(CreateUserCases))]
+  public void CreateUser_NameLengthValid(CreateUserCases.TestData testData)
   {
     #region Arrange
     var userController = new UserController();
-    var userInput = new UserInput()
-    {
-      Name = "あいうえおかきくけこさ",
-      Age = 18,
-    };
+    var expectedBirthday = DateOnly.Parse(testData.UserInput.Birthday);
     #endregion
 
     #region Act
-    var exception = Assert.Throws<Exception>(() => userController.CreateUser(userInput));
+    var result = userController.CreateUser(testData.UserInput);
     #endregion
 
     #region Assert
-    Assert.Equal("Invalid Name", exception.Message);
+    Assert.IsType<User>(result);
+    Assert.NotEmpty(result.Id);
+    Assert.Equal(testData.UserInput.Name, result.Name);
+    Assert.Equivalent(expectedBirthday, result.Birthday);
     #endregion
   }
 
-  [Theory(DisplayName = "年齢境界値テスト")]
-  [MemberData(nameof(CreateUserCases.CreateUserAgeValidCases), MemberType = typeof(CreateUserCases))]
-  public void CreateUser_CreateUserAgeValidCases(CreateUserCases.TestData testData)
-  {
-    #region Arrange
-    var userController = new UserController();
-    #endregion
-
-    #region Act
-    var user = userController.CreateUser(testData.UserInput);
-    #endregion
-
-    #region Assert
-    Assert.NotEmpty(user.Id);
-    Assert.Equal(testData.UserInput.Name, user.Name);
-    Assert.Equal(testData.UserInput.Age, user.Age);
-    #endregion
-  }
-
-  [Theory(DisplayName = "年齢境界値エラーテスト")]
-  [MemberData(nameof(CreateUserCases.CreateUserAgeInvalidCases), MemberType = typeof(CreateUserCases))]
-  public void CreateUser_CreateUserAgeInalidCases(CreateUserCases.TestData testData)
+  [Theory(DisplayName = "ユーザー名長不正")]
+  [MemberData(nameof(CreateUserCases.NameLengthInvalidCases), MemberType = typeof(CreateUserCases))]
+  public void CreateUser_NameLengthInvalid(CreateUserCases.TestData testData)
   {
     #region Arrange
     var userController = new UserController();
@@ -76,7 +59,75 @@ public class CreateUserTests
     #endregion
 
     #region Assert
-    Assert.Equal("Invalid Age", exception.Message);
+    Assert.Equal("Invalid Name", exception.Message);
+    #endregion
+  }
+
+  [Fact(DisplayName = "誕生日がnull")]
+  public void CreateUser_BirthdayNull()
+  {
+    #region Arrange
+    var userController = new UserController();
+    var userInput = new UserInput()
+    {
+      Name = "テスト太郎",
+      Birthday = null,
+    };
+    #endregion
+
+    #region Act
+    var result = userController.CreateUser(userInput);
+    #endregion
+
+    #region Assert
+    Assert.IsType<User>(result);
+    Assert.NotEmpty(result.Id);
+    Assert.Equal(userInput.Name, result.Name);
+    Assert.Null(result.Birthday);
+    #endregion
+  }
+
+  [Fact(DisplayName = "誕生日が空文字")]
+  public void CreateUser_BirthdayEmpty()
+  {
+    #region Arrange
+    var userController = new UserController();
+    var userInput = new UserInput()
+    {
+      Name = "テスト太郎",
+      Birthday = string.Empty,
+    };
+    #endregion
+
+    #region Act
+    var result = userController.CreateUser(userInput);
+    #endregion
+
+    #region Assert
+    Assert.IsType<User>(result);
+    Assert.NotEmpty(result.Id);
+    Assert.Equal(userInput.Name, result.Name);
+    Assert.Null(result.Birthday);
+    #endregion
+  }
+
+  [Theory(DisplayName = "誕生日不正")]
+  [MemberData(nameof(CreateUserCases.BirthdayInvalidCases), MemberType = typeof(CreateUserCases))]
+  public void CreateUser_BirthdayInvalid(CreateUserCases.TestData testData)
+  {
+    #region Arrange
+    var userController = new UserController();
+    #endregion
+
+    #region Act
+    var exception = Assert.Throws<FormatException>(() => userController.CreateUser(testData.UserInput));
+    #endregion
+
+    #region Assert
+    Assert.Equal(
+      $"String '{testData.UserInput.Birthday}' was not recognized as a valid DateOnly.",
+      exception.Message
+    );
     #endregion
   }
 }

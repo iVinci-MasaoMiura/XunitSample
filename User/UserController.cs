@@ -7,16 +7,17 @@ public class UserController
       throw new Exception("Invalid Name");
     }
 
-    if (input.Age < 0 || input.Age > 100)
+    DateOnly? birthday = null;
+    if (!string.IsNullOrEmpty(input.Birthday))
     {
-      throw new Exception("Invalid Age");
+      birthday = DateOnly.Parse(input.Birthday);
     }
 
-    return new User
+    return new User()
     {
       Id = Guid.NewGuid().ToString(),
       Name = input.Name,
-      Age = (int)input.Age,
+      Birthday = birthday,
     };
   }
 

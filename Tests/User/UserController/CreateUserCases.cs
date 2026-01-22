@@ -7,40 +7,56 @@ public static class CreateUserCases
     public required UserInput UserInput;
   }
 
-  public static TheoryData<TestData> CreateUserAgeValidCases = new()
+  public static TheoryData<TestData> NameLengthValidCases = new()
   {
     new TestData() {
-      Title = "年齢が0歳",
+      Title = "名前が1文字",
       UserInput = new () {
-        Name = "テスト太郎",
-        Age = 0,
+        Name = "あ",
+        Birthday = "2000-01-01",
       }
     },
     new TestData() {
-      Title = "年齢が100歳",
+      Title = "名前が10文字",
       UserInput = new () {
-        Name = "テスト太郎",
-        Age = 100,
+        Name = "あいうえおかきくけこ",
+        Birthday = "2000-01-01",
       }
     }
 };
 
-  public static TheoryData<TestData> CreateUserAgeInvalidCases = new()
+  public static TheoryData<TestData> NameLengthInvalidCases = new()
   {
-    new TestData()
-    {
-      Title = "年齢が-1歳",
+    new TestData() {
+      Title = "名前が0文字",
       UserInput = new () {
-        Name = "テスト太郎",
-        Age = -1,
+        Name = string.Empty,
+        Birthday = "2000-01-01",
       }
     },
-    new TestData()
-    {
-      Title = "年齢が101歳",
+    new TestData() {
+      Title = "名前が11文字",
+      UserInput = new () {
+        Name = "あいうえおかきくけこさ",
+        Birthday = "2000-01-01",
+      }
+    }
+  };
+
+  public static TheoryData<TestData> BirthdayInvalidCases = new()
+  {
+    new TestData() {
+      Title = "誕生日の月が不正",
       UserInput = new () {
         Name = "テスト太郎",
-        Age = -101,
+        Birthday = "2020-13-01",
+      }
+    },
+    new TestData() {
+      Title = "誕生日の日が不正",
+      UserInput = new () {
+        Name = "テスト太郎",
+        Birthday = "2020-01-32",
       }
     }
   };

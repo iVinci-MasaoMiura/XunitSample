@@ -2,5 +2,5 @@ public class UserInput
 {
   public required string Name;
 
-  public int Age = -1;
+  public string? Birthday;
 }

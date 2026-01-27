@@ -90,7 +90,7 @@ public class UserControllerTests
         [Fact(DisplayName = "ユーザー取得あり")]
         public void GetExistUser()
         {
-            var id = "1";
+            var id = users[0].Id;
 
             var result = userController.GetUser(id, users);
 

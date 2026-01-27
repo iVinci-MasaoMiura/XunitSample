@@ -14,12 +14,10 @@ public class UserControllerTests
         {
             var result = userController.CreateUser(userInput);
 
-            #region Assert
             Assert.IsType<User>(result);
             Assert.NotEmpty(result.Id);
             Assert.Equal(userInput.Name, result.Name);
             Assert.Equivalent(DateOnly.Parse(userInput.DateOfBirth!), result.DateOfBirth);
-            #endregion
         }
 
         [Theory(DisplayName = "ユーザー名長境界値")]
